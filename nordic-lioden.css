@@ -1,0 +1,75 @@
+/* Nordic Longhall - a viking-inspired Lioden den theme */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya:wght@400;700&display=swap');
+
+/* Night sky with a faint aurora */
+body {
+  background: #0f171d linear-gradient(160deg, #0b1218 0%, #16343a 45%, #1c2533 70%, #0f171d 100%) fixed !important;
+  color: #e6dfcf !important;
+  font-family: 'Alegreya', Georgia, serif !important;
+}
+
+h1, h2, h3, h4, h5, .panel-title {
+  font-family: 'Cinzel', Georgia, serif !important;
+  color: #e3bd72 !important;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 3px #000;
+}
+
+/* Main content and boxes */
+.main, .panel, .well, .modal-content {
+  background-color: #1b252c !important;
+  color: #e6dfcf !important;
+  border: 2px solid #8a6a3b !important;
+  border-radius: 4px !important;
+  box-shadow: inset 0 0 0 3px #10171c, 0 4px 14px rgba(0,0,0,.6) !important;
+}
+
+.panel-heading, .panel-footer, .modal-header, .modal-footer {
+  background: #3a2a1e !important;
+  border-color: #8a6a3b !important;
+}
+
+/* Top bar and breadcrumbs */
+.navbar, .navbar-default, .navbar-inverse, .dropdown-menu, .breadcrumb {
+  background: #2b1f17 !important;
+  border-color: #8a6a3b !important;
+}
+.navbar a, .dropdown-menu a, .breadcrumb .active {
+  color: #e6dfcf !important;
+  font-family: 'Cinzel', Georgia, serif !important;
+}
+.dropdown-menu a:hover { background: #4a3525 !important; }
+
+/* Links */
+a, a:link, a:visited { color: #8fc7c4 !important; }
+a:hover, a:focus { color: #f0cf85 !important; text-shadow: 0 0 6px #b8863b; }
+
+/* Tables */
+.table, .table td, .table th, table.table > tbody > tr > td {
+  background-color: #1f2b33 !important;
+  border-color: #5d4a30 !important;
+  color: #e6dfcf !important;
+}
+.table th { background-color: #3a2a1e !important; color: #e3bd72 !important; }
+
+/* Buttons */
+.btn, input[type="submit"], button {
+  background: linear-gradient(#6b2a22, #471b17) !important;
+  color: #f3e7cc !important;
+  border: 1px solid #c49a55 !important;
+  border-radius: 3px !important;
+  font-family: 'Cinzel', Georgia, serif !important;
+}
+.btn:hover, input[type="submit"]:hover, button:hover { background: #8a382c !important; }
+
+input[type="text"], input[type="number"], textarea, select, .form-control {
+  background: #10171c !important;
+  color: #e6dfcf !important;
+  border: 1px solid #8a6a3b !important;
+}
+
+hr {
+  border: 0 !important;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #c49a55, transparent) !important;
+}
