@@ -1,0 +1,138 @@
+/* Nordic Longhall - a viking-inspired Lioden den theme */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya:wght@400;700&display=swap');
+
+/* Night sky with a faint aurora */
+body {
+  background: #0f171d linear-gradient(160deg, #0b1218 0%, #16343a 45%, #1c2533 70%, #0f171d 100%) fixed !important;
+  color: #e6dfcf !important;
+  font-family: 'Alegreya', Georgia, serif !important;
+}
+
+h1, h2, h3, h4, h5, .panel-title {
+  font-family: 'Cinzel', Georgia, serif !important;
+  color: #e3bd72 !important;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 3px #000;
+}
+
+/* Main content and boxes */
+.main, .panel, .well, .modal-content {
+  background-color: #1b252c !important;
+  color: #e6dfcf !important;
+  border: 2px solid #8a6a3b !important;
+  border-radius: 4px !important;
+  box-shadow: inset 0 0 0 3px #10171c, 0 4px 14px rgba(0,0,0,.6) !important;
+}
+
+.panel-heading, .panel-footer, .modal-header, .modal-footer {
+  background: #3a2a1e !important;
+  border-color: #8a6a3b !important;
+}
+
+/* Top bar and breadcrumbs */
+.navbar, .navbar-default, .navbar-inverse, .dropdown-menu, .breadcrumb {
+  background: #2b1f17 !important;
+  border-color: #8a6a3b !important;
+}
+.navbar a, .dropdown-menu a, .breadcrumb .active {
+  color: #e6dfcf !important;
+  font-family: 'Cinzel', Georgia, serif !important;
+}
+.dropdown-menu a:hover { background: #4a3525 !important; }
+
+/* Links */
+a, a:link, a:visited { color: #8fc7c4 !important; }
+a:hover, a:focus { color: #f0cf85 !important; text-shadow: 0 0 6px #b8863b; }
+
+/* Tables */
+.table, .table td, .table th, table.table > tbody > tr > td {
+  background-color: #1f2b33 !important;
+  border-color: #5d4a30 !important;
+  color: #e6dfcf !important;
+}
+.table th { background-color: #3a2a1e !important; color: #e3bd72 !important; }
+
+/* Buttons */
+.btn, input[type="submit"], button {
+  background: linear-gradient(#6b2a22, #471b17) !important;
+  color: #f3e7cc !important;
+  border: 1px solid #c49a55 !important;
+  border-radius: 3px !important;
+  font-family: 'Cinzel', Georgia, serif !important;
+}
+.btn:hover, input[type="submit"]:hover, button:hover { background: #8a382c !important; }
+
+input[type="text"], input[type="number"], textarea, select, .form-control {
+  background: #10171c !important;
+  color: #e6dfcf !important;
+  border: 1px solid #8a6a3b !important;
+}
+
+hr {
+  border: 0 !important;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #c49a55, transparent) !important;
+}
+
+/* ===== Runes, bones, feathers and overlays ===== */
+
+/* Overlay: faint drifting snow and dark vignette (clicks pass through) */
+body::before {
+  content: ""; position: fixed; top: 0; right: 0; bottom: 0; left: 0;
+  pointer-events: none; z-index: 9998;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' fill='%23fff' opacity='.35'%3E%3Ccircle cx='20' cy='30' r='1.5'/%3E%3Ccircle cx='110' cy='15' r='1'/%3E%3Ccircle cx='70' cy='95' r='2'/%3E%3Ccircle cx='150' cy='120' r='1.3'/%3E%3Ccircle cx='40' cy='160' r='1'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.65) 100%);
+  animation: snow 30s linear infinite;
+}
+@keyframes snow { to { background-position: 180px 720px, 0 0; } }
+
+/* Overlay: a feather charm in each bottom corner */
+body::after {
+  content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 180px;
+  pointer-events: none; z-index: 9999; opacity: .85;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 180'%3E%3Cpath d='M30 0V40' stroke='%23c49a55' stroke-width='2'/%3E%3Ccircle cx='30' cy='42' r='5' fill='%238a382c'/%3E%3Cpath d='M30 48C6 80 8 130 30 165C52 130 54 80 30 48Z' fill='%23d8cfbb'/%3E%3Cpath d='M30 48V178M30 90L16 76M30 112L44 96M30 134L18 122' stroke='%235d4a30' stroke-width='2' fill='none'/%3E%3C/svg%3E") left 8px bottom / 55px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 180'%3E%3Cpath d='M30 0V40' stroke='%23c49a55' stroke-width='2'/%3E%3Ccircle cx='30' cy='42' r='5' fill='%238a382c'/%3E%3Cpath d='M30 48C6 80 8 130 30 165C52 130 54 80 30 48Z' fill='%237f929b'/%3E%3Cpath d='M30 48V178M30 90L16 76M30 112L44 96M30 134L18 122' stroke='%23e6dfcf' stroke-width='2' fill='none'/%3E%3C/svg%3E") right 8px bottom / 55px no-repeat;
+}
+
+/* Bone dividers */
+hr {
+  height: 20px !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 20' fill='%23ddd3bc'%3E%3Crect x='12' y='7' width='96' height='6'/%3E%3Ccircle cx='11' cy='6' r='5'/%3E%3Ccircle cx='11' cy='14' r='5'/%3E%3Ccircle cx='109' cy='6' r='5'/%3E%3Ccircle cx='109' cy='14' r='5'/%3E%3C/svg%3E") center / contain no-repeat !important;
+}
+
+/* Rune banners on headings */
+.panel-heading::before, .panel-heading::after {
+  content: "ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ"; color: #c49a55; opacity: .8;
+  font-size: 13px; margin: 0 8px;
+}
+.panel-heading { text-align: center; }
+.panel-title { display: inline-block; }
+h1::before, h2::before { content: "ᛟ "; color: #c49a55; }
+h1::after, h2::after { content: " ᛟ"; color: #c49a55; }
+
+/* ===== Ravens and skulls ===== */
+html::before, html::after {
+  content: ""; position: fixed; left: 0; right: 0; pointer-events: none; z-index: 9997;
+}
+/* Huginn and Muninn perched in the top corners */
+html::before {
+  top: 55px; height: 80px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2080%27%3E%3Cg%3E%3Cpath%20d%3D%27M96%2022L76%2014Q62%208%2054%2022Q34%2030%2024%2048L2%2072L32%2062Q62%2066%2070%2044Q74%2032%2080%2027Z%27%20fill%3D%27%2305080a%27%20stroke%3D%27%237f929b%27%20stroke-width%3D%271.5%27/%3E%3Cpath%20d%3D%27M62%2036Q46%2036%2030%2058Q54%2056%2062%2036Z%27%20fill%3D%27%231c2a33%27/%3E%3Ccircle%20cx%3D%2770%27%20cy%3D%2719%27%20r%3D%272.5%27%20fill%3D%27%23e3bd72%27/%3E%3Cpath%20d%3D%27M46%2063V74M58%2060V74M2%2074H98%27%20stroke%3D%27%238a6a3b%27%20stroke-width%3D%273%27%20fill%3D%27none%27/%3E%3C/g%3E%3C/svg%3E") left 6px top / 90px no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2080%27%3E%3Cg%20transform%3D%27translate%28100%200%29%20scale%28-1%201%29%27%3E%3Cpath%20d%3D%27M96%2022L76%2014Q62%208%2054%2022Q34%2030%2024%2048L2%2072L32%2062Q62%2066%2070%2044Q74%2032%2080%2027Z%27%20fill%3D%27%2305080a%27%20stroke%3D%27%237f929b%27%20stroke-width%3D%271.5%27/%3E%3Cpath%20d%3D%27M62%2036Q46%2036%2030%2058Q54%2056%2062%2036Z%27%20fill%3D%27%231c2a33%27/%3E%3Ccircle%20cx%3D%2770%27%20cy%3D%2719%27%20r%3D%272.5%27%20fill%3D%27%23e3bd72%27/%3E%3Cpath%20d%3D%27M46%2063V74M58%2060V74M2%2074H98%27%20stroke%3D%27%238a6a3b%27%20stroke-width%3D%273%27%20fill%3D%27none%27/%3E%3C/g%3E%3C/svg%3E") right 6px top / 90px no-repeat;
+}
+/* Horned skulls on both sides */
+html::after {
+  top: 45%; height: 100px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20110%27%3E%3Cpath%20d%3D%27M42%2030C20%2035%204%2024%204%204C16%2020%2030%2018%2046%2020ZM78%2030C100%2035%20116%2024%20116%204C104%2020%2090%2018%2074%2020Z%27%20fill%3D%27%23b9a27a%27/%3E%3Cpath%20d%3D%27M40%2018Q60%208%2080%2018L84%2044L70%2068L68%20100Q60%20108%2052%20100L50%2068L36%2044Z%27%20fill%3D%27%23ddd3bc%27%20stroke%3D%27%235d4a30%27%20stroke-width%3D%272%27/%3E%3Cellipse%20cx%3D%2748%27%20cy%3D%2743%27%20rx%3D%278%27%20ry%3D%276%27%20fill%3D%27%2310171c%27/%3E%3Cellipse%20cx%3D%2772%27%20cy%3D%2743%27%20rx%3D%278%27%20ry%3D%276%27%20fill%3D%27%2310171c%27/%3E%3Cpath%20d%3D%27M56%2086L60%2098L64%2086Z%27%20fill%3D%27%2310171c%27/%3E%3Cpath%20d%3D%27M60%2018V36M54%2024L60%2030L66%2024%27%20stroke%3D%27%238a382c%27%20stroke-width%3D%273%27%20fill%3D%27none%27/%3E%3C/svg%3E") left 6px top / 85px no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20110%27%3E%3Cpath%20d%3D%27M42%2030C20%2035%204%2024%204%204C16%2020%2030%2018%2046%2020ZM78%2030C100%2035%20116%2024%20116%204C104%2020%2090%2018%2074%2020Z%27%20fill%3D%27%23b9a27a%27/%3E%3Cpath%20d%3D%27M40%2018Q60%208%2080%2018L84%2044L70%2068L68%20100Q60%20108%2052%20100L50%2068L36%2044Z%27%20fill%3D%27%23ddd3bc%27%20stroke%3D%27%235d4a30%27%20stroke-width%3D%272%27/%3E%3Cellipse%20cx%3D%2748%27%20cy%3D%2743%27%20rx%3D%278%27%20ry%3D%276%27%20fill%3D%27%2310171c%27/%3E%3Cellipse%20cx%3D%2772%27%20cy%3D%2743%27%20rx%3D%278%27%20ry%3D%276%27%20fill%3D%27%2310171c%27/%3E%3Cpath%20d%3D%27M56%2086L60%2098L64%2086Z%27%20fill%3D%27%2310171c%27/%3E%3Cpath%20d%3D%27M60%2018V36M54%2024L60%2030L66%2024%27%20stroke%3D%27%238a382c%27%20stroke-width%3D%273%27%20fill%3D%27none%27/%3E%3C/svg%3E") right 6px top / 85px no-repeat;
+}
+/* Skull crest above the main content */
+.main::before {
+  content: ""; display: block; height: 80px; margin-bottom: 8px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20110%27%3E%3Cpath%20d%3D%27M42%2030C20%2035%204%2024%204%204C16%2020%2030%2018%2046%2020ZM78%2030C100%2035%20116%2024%20116%204C104%2020%2090%2018%2074%2020Z%27%20fill%3D%27%23b9a27a%27/%3E%3Cpath%20d%3D%27M40%2018Q60%208%2080%2018L84%2044L70%2068L68%20100Q60%20108%2052%20100L50%2068L36%2044Z%27%20fill%3D%27%23ddd3bc%27%20stroke%3D%27%235d4a30%27%20stroke-width%3D%272%27/%3E%3Cellipse%20cx%3D%2748%27%20cy%3D%2743%27%20rx%3D%278%27%20ry%3D%276%27%20fill%3D%27%2310171c%27/%3E%3Cellipse%20cx%3D%2772%27%20cy%3D%2743%27%20rx%3D%278%27%20ry%3D%276%27%20fill%3D%27%2310171c%27/%3E%3Cpath%20d%3D%27M56%2086L60%2098L64%2086Z%27%20fill%3D%27%2310171c%27/%3E%3Cpath%20d%3D%27M60%2018V36M54%2024L60%2030L66%2024%27%20stroke%3D%27%238a382c%27%20stroke-width%3D%273%27%20fill%3D%27none%27/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* Hide side art on narrow screens so it never covers the page */
+@media (max-width: 1350px) { html::before, html::after { display: none; } }
+
+/* Skull logo */
+img[src$="logo-full-2.png"] { content: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27192%27%20height%3D%27120%27%20viewBox%3D%270%200%20192%20120%27%3E%0A%3Cpath%20d%3D%27M68%2034C40%2040%2014%2028%2010%206C30%2024%2050%2018%2074%2022ZM124%2034C152%2040%20178%2028%20182%206C162%2024%20142%2018%20118%2022Z%27%20fill%3D%27%23b9a27a%27%20stroke%3D%27%235d4a30%27%20stroke-width%3D%272%27/%3E%0A%3Cpath%20d%3D%27M66%2022Q96%202%20126%2022L130%2050L114%2066L112%2082Q96%2090%2080%2082L78%2066L62%2050Z%27%20fill%3D%27%23ddd3bc%27%20stroke%3D%27%235d4a30%27%20stroke-width%3D%272%27/%3E%0A%3Cpath%20d%3D%27M70%2042L90%2046L86%2056L73%2053ZM122%2042L102%2046L106%2056L119%2053Z%27%20fill%3D%27%2310171c%27/%3E%0A%3Cpath%20d%3D%27M96%2058L90%2070H102Z%27%20fill%3D%27%2310171c%27/%3E%3Cpath%20d%3D%27M84%2074V84M92%2076V86M100%2076V86M108%2074V84%27%20stroke%3D%27%235d4a30%27%20stroke-width%3D%272%27/%3E%0A%3Cpath%20d%3D%27M96%2014V36M87%2021L96%2028L105%2021%27%20stroke%3D%27%238a382c%27%20stroke-width%3D%273%27%20fill%3D%27none%27/%3E%0A%3Ctext%20x%3D%2796%27%20y%3D%27112%27%20text-anchor%3D%27middle%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2724%27%20font-weight%3D%27bold%27%20letter-spacing%3D%274%27%20fill%3D%27%23ddd3bc%27%20stroke%3D%27%2310171c%27%20stroke-width%3D%273%27%20paint-order%3D%27stroke%27%3ELIODEN%3C/text%3E%3C/svg%3E") !important; }
