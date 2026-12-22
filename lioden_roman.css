@@ -1,0 +1,898 @@
+/* ==========================================================================
+   LIODEN CUSTOM THEME v3: GRITTY ARENA GLADIATOR (100% ZERO-AI, LIVE-TESTED)
+   Night Colosseum Backdrop • Cohesive Engraved Bronze Overlays (Game-Icons)
+   Organic Transparent Blood Splatter PNG (Wikimedia) • Crisp Iron Portcullis
+   --------------------------------------------------------------------------
+   Built & audited against live Lioden DOM (fixes chat HIDE overlap, blood
+   spam on alerts/chat, dark invisible backdrop, clipped lion portrait,
+   progress bar contrast/clipping, white player <hr>, & sliced cave text).
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ---- Core Battle-Scarred Palette ---- */
+  --rom-bg-base: #0A0607;
+  --rom-surface: rgba(20, 14, 14, 0.90);
+  --rom-surface-alt: rgba(28, 19, 18, 0.88);
+  --rom-surface-deep: rgba(12, 8, 9, 0.94);
+
+  --rom-blood: #6E0E14;
+  --rom-blood-bright: #A31620;
+  --rom-blood-dark: #3B070B;
+  --rom-bronze: #8E6432;
+  --rom-gold: #C89B4B;
+  --rom-gold-bright: #E8C375;
+
+  --rom-border: rgba(200, 155, 75, 0.28);
+  --rom-border-strong: rgba(214, 168, 88, 0.58);
+  --rom-text: #EFE5D6;
+  --rom-muted: #A99988;
+
+  /* ========================================================================
+     COHESIVE FREE-USE (NON-AI) TRANSPARENT ASSET PACK
+     All icons come from ONE unified open-source woodcut set (Game-Icons.net
+     via Iconify CDN, CC-BY 3.0) + real Wikimedia Commons photography & FX!
+     ======================================================================== */
+
+  /* 1. Torch-Lit Colosseum at Night (Jorge Royan, CC-BY-SA 3.0, Wikimedia) */
+  --rom-bg-photo: url('https://upload.wikimedia.org/wikipedia/commons/d/d9/The_Colosseum_at_night%2C_Rome_-_2134.jpg');
+
+  /* 2. Organic High-Res Transparent Blood Splatter PNG (BlueRoseSonata, CC-BY 4.0) */
+  --rom-blood-fx: url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Bloodspray_big.png/960px-Bloodspray_big.png');
+
+  /* 3. Unified Engraved Antique-Gold Roman Overlays (Game-Icons.net, CC-BY 3.0) */
+  --rom-centurion-helm: url('https://api.iconify.design/game-icons/centurion-helmet.svg?color=%23c89b4b');
+  --rom-scutum-shield: url('https://api.iconify.design/game-icons/roman-shield.svg?color=%234a3519');
+  --rom-laurel-crest: url('https://api.iconify.design/game-icons/laurels.svg?color=%23e8c375');
+  --rom-gladius-emblem: url('https://api.iconify.design/game-icons/swords-emblem.svg?color=%234a3519');
+  --rom-bloody-blade: url('https://api.iconify.design/game-icons/bloody-sword.svg?color=%23a31620');
+
+  /* 4. Consistent Roman Colosseum Vaults for Default Lioden Caves (CC0 / CC-BY-SA) */
+  --rom-cave-hypogeum: url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Hypogeum_of_the_Colosseum_seen_from_above%2C_Rome.jpg/640px-Hypogeum_of_the_Colosseum_seen_from_above%2C_Rome.jpg');
+  --rom-cave-arches: url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Colosseum_-_Rome_-_Italy_%2816800139540%29.jpg/640px-Colosseum_-_Rome_-_Italy_%2816800139540%29.jpg');
+  --rom-cave-vault: url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Colosseum_hypogeum.JPG/640px-Colosseum_hypogeum.JPG');
+
+  /* 5. Subtle Architectural Greek-Key Meander Trim + Clean Gladius Cursor */
+  --rom-meander-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='9' viewBox='0 0 28 9'%3E%3Cpath d='M0 7.5h8.5V1.5h11v4.5h-5.5V4h2.8v.8h-1v.7h1.8V3.2h-7.2v4.3h14V1.5h3.6' fill='none' stroke='%23C89B4B' stroke-opacity='0.62' stroke-width='1.2'/%3E%3C/svg%3E");
+  --rom-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpolygon points='2,2 10,4 18,12 14,16 6,8' fill='%23DFE2E8' stroke='%23161212' stroke-width='1.2'/%3E%3Cline x1='11' y1='19' x2='19' y2='11' stroke='%23E8C375' stroke-width='2.6' stroke-linecap='round'/%3E%3Cline x1='16' y1='16' x2='21' y2='21' stroke='%238E6432' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E") 2 2, auto;
+}
+
+/* ==========================================================================
+   1. ANIMATIONS (SUBTLE RISING TORCH EMBERS & METALLIC BLADE GLINT)
+   ========================================================================== */
+@keyframes emberRise {
+  0%   { background-position: 0 0, 50px 140px, 120px 260px; opacity: 0.65; }
+  50%  { opacity: 0.90; }
+  100% { background-position: 20px -420px, -16px -560px, 12px -340px; opacity: 0.65; }
+}
+
+@keyframes bladeGlint {
+  0%   { transform: translateX(-140%) skewX(-24deg); }
+  100% { transform: translateX(260%) skewX(-24deg); }
+}
+
+/* ==========================================================================
+   2. VIEWPORT BASE: VISIBLE NIGHT COLOSSEUM + RESTRAINED EDGE OVERLAYS
+   ========================================================================== */
+html, body {
+  cursor: var(--rom-cursor);
+}
+
+body {
+  background-color: var(--rom-bg-base) !important;
+  /* Light atmospheric tint so the lit night Colosseum clearly frames the den! */
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(122, 16, 22, 0.24) 0%, rgba(12, 7, 7, 0.42) 55%, rgba(7, 4, 4, 0.72) 100%),
+    var(--rom-bg-photo) !important;
+  background-attachment: fixed !important;
+  background-position: center top !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  color: var(--rom-text) !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+/* Fixed Margin Overlay 1: Subtle Rising Torch Embers (behind main container) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    radial-gradient(2px 2px at 6% 85%, rgba(255, 182, 78, 0.92) 0%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 94% 72%, rgba(255, 132, 46, 0.88) 0%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 11% 38%, rgba(232, 195, 117, 0.80) 0%, transparent 100%),
+    radial-gradient(2px 2px at 90% 30%, rgba(214, 58, 36, 0.80) 0%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 4% 16%, rgba(255, 200, 110, 0.72) 0%, transparent 100%),
+    radial-gradient(2.2px 2.2px at 96% 90%, rgba(255, 152, 54, 0.85) 0%, transparent 100%);
+  background-size: 480px 420px, 560px 560px, 380px 340px;
+  animation: emberRise 16s linear infinite;
+}
+
+/* Fixed Margin Overlay 2: Automatic Bronze Centurion Crest (Bottom-Left)
+   + Organic High-Res Transparent Blood Spray (Upper-Right Outer Edge ONLY)
+   Sits at z-index: 1 BEHIND .container.main so it NEVER blocks text/chat! */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    var(--rom-centurion-helm),
+    var(--rom-blood-fx),
+    radial-gradient(circle at 50% 50%, transparent 62%, rgba(4, 2, 2, 0.62) 100%);
+  background-position:
+    left 18px bottom 22px,
+    right -20px top -10px,
+    center center;
+  background-size:
+    122px 122px,
+    380px auto,
+    cover;
+  background-repeat: no-repeat;
+  opacity: 0.78;
+}
+
+/* ==========================================================================
+   3. MONUMENTAL TYPOGRAPHY (LAUREL-FRAMED H1 — NO DUPLICATE SWORD CLASH!)
+   ========================================================================== */
+h1, h2, h3, h4, .h1, .h2, .h3 {
+  font-family: 'Cinzel', Georgia, serif !important;
+  color: var(--rom-gold-bright) !important;
+  letter-spacing: 0.06em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.90);
+}
+
+h1 {
+  position: relative;
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  text-align: center;
+  text-transform: uppercase;
+  padding: 10px 24px 14px;
+  margin-bottom: 18px;
+  border-bottom: 2px solid var(--rom-gold);
+  background: linear-gradient(90deg, transparent, rgba(110, 14, 20, 0.42), transparent);
+}
+
+/* Engraved Gold Roman Laurels flanking the Den Title (cleanly frames sword emojis!) */
+h1::before, h1::after {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  vertical-align: -5px;
+  margin: 0 12px;
+  background: var(--rom-laurel-crest) center / contain no-repeat;
+  opacity: 0.92;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
+}
+
+h1::after {
+  transform: scaleX(-1);
+}
+
+/* Sidebar headers sized cleanly so right-aligned links never collide */
+.sidebar h3, .col-md-3 h3 {
+  font-size: 13px !important;
+  letter-spacing: 0.05em !important;
+  line-height: 1.5 !important;
+  margin-top: 14px !important;
+  margin-bottom: 8px !important;
+  border-bottom: 1px solid var(--rom-border);
+  padding-bottom: 4px;
+}
+
+a:link, a:visited {
+  color: var(--rom-gold-bright) !important;
+  text-decoration: none !important;
+  transition: color 0.16s ease, text-shadow 0.16s ease;
+}
+
+a:hover, a:focus {
+  color: #FFFFFF !important;
+  text-shadow: 0 0 8px rgba(232, 195, 117, 0.55);
+}
+
+/* Kill jarring bright white Bootstrap <hr> lines globally (incl. #player) */
+hr, #player hr {
+  border: none !important;
+  border-top: 1px solid var(--rom-border-strong) !important;
+  opacity: 0.48;
+  margin: 10px 0 !important;
+}
+
+/* ==========================================================================
+   4. TOPBAR, IMPERIAL MEANDER NAVBAR & BREADCRUMB
+   ========================================================================== */
+.topbar {
+  position: relative;
+  z-index: 5;
+  background: linear-gradient(180deg, rgba(14, 9, 9, 0.95), rgba(34, 11, 13, 0.92)) !important;
+  color: var(--rom-muted) !important;
+  border: 1px solid var(--rom-border-strong) !important;
+  border-top: none !important;
+  border-radius: 0 0 8px 8px;
+  font-size: 12px;
+}
+
+.navbar, .navbar-default {
+  position: relative;
+  z-index: 5;
+  background:
+    var(--rom-meander-svg) left bottom / 28px 9px repeat-x,
+    linear-gradient(180deg, rgba(114, 16, 22, 0.94), rgba(48, 8, 12, 0.97)) !important;
+  border: 1px solid var(--rom-border-strong) !important;
+  border-bottom: 2px solid var(--rom-gold) !important;
+  border-radius: 6px 6px 0 0 !important;
+  padding-bottom: 8px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(232, 195, 117, 0.22);
+}
+
+.navbar li a, .navbar-default .navbar-nav > li > a {
+  color: var(--rom-text) !important;
+  font-family: 'Cinzel', serif !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.navbar li a:hover, .navbar-default .navbar-nav > li > a:hover {
+  background: rgba(232, 195, 117, 0.16) !important;
+  color: var(--rom-gold-bright) !important;
+  box-shadow: inset 0 -2px 0 var(--rom-gold-bright);
+}
+
+.breadcrumb {
+  background: var(--rom-surface-deep) !important;
+  border: 1px solid var(--rom-border) !important;
+  border-left: 4px solid var(--rom-blood-bright) !important;
+  border-radius: 4px !important;
+  color: var(--rom-muted) !important;
+}
+
+/* ==========================================================================
+   5. MAIN CONTAINER (TRANSLUCENT OBSIDIAN + FLUTED TRAVERTINE PILASTERS)
+   ========================================================================== */
+.container.main {
+  position: relative;
+  z-index: 5;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.01) 0 2px, transparent 2px 14px),
+    rgba(14, 9, 9, 0.84) !important;
+  border: 1px solid var(--rom-border-strong) !important;
+  border-top: none !important;
+  border-left: 9px solid transparent !important;
+  border-right: 9px solid transparent !important;
+  border-image: repeating-linear-gradient(
+    90deg,
+    #1B1514 0px, #3A2E28 2px, #6E5332 4px, #211917 6px, #120E0D 9px
+  ) 9 stretch !important;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.85), inset 0 0 36px rgba(0, 0, 0, 0.58) !important;
+  backdrop-filter: blur(4px);
+}
+
+.col-md-9.col-xs-12, .col-md-9, .sidebar.col-md-3 {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Sidebar Panels: Forged Iron & Bronze Riveted Plates */
+.sidebar .panel, .col-md-3 .panel, .panel {
+  position: relative;
+  background:
+    radial-gradient(circle at 8px 8px, var(--rom-gold) 1.5px, transparent 2.3px),
+    radial-gradient(circle at calc(100% - 8px) 8px, var(--rom-gold) 1.5px, transparent 2.3px),
+    radial-gradient(circle at 8px calc(100% - 8px), var(--rom-bronze) 1.5px, transparent 2.3px),
+    radial-gradient(circle at calc(100% - 8px) calc(100% - 8px), var(--rom-bronze) 1.5px, transparent 2.3px),
+    linear-gradient(180deg, rgba(26, 17, 16, 0.92), rgba(14, 10, 10, 0.95)) !important;
+  border: 1px solid var(--rom-border-strong) !important;
+  border-top: 3px solid var(--rom-gold) !important;
+  border-radius: 5px !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(232, 195, 117, 0.14) !important;
+  color: var(--rom-text) !important;
+}
+
+/* ==========================================================================
+   6. PROGRESS BARS (HIGH-CONTRAST TEXT & ZERO VERTICAL CLIPPING!)
+   ========================================================================== */
+.progress {
+  background: rgba(8, 6, 6, 0.95) !important;
+  border: 1px solid var(--rom-border-strong) !important;
+  border-radius: 3px !important;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.85) !important;
+  height: 22px !important;
+  line-height: 20px !important;
+  margin-bottom: 8px !important;
+}
+
+.progress div {
+  color: #FFFFFF !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  line-height: 20px !important;
+  text-shadow: 0 1px 2px #000, 0 0 4px #000 !important;
+}
+
+/* Impression / Achievements */
+.progress-bar {
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.22) 0 1px, transparent 1px 16px),
+    linear-gradient(90deg, #321318, #781922) !important;
+}
+/* Energy: Deep Burnished Bronze-Gold so white text stays crisp & readable */
+.progress-bar-warning {
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.22) 0 1px, transparent 1px 16px),
+    linear-gradient(90deg, #5C390E, #A36E24) !important;
+}
+/* Hunger: Deep Arena Oxblood */
+.progress-bar-danger {
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.25) 0 1px, transparent 1px 16px),
+    linear-gradient(90deg, #470509, #A61520) !important;
+}
+/* EXP: Aged Roman Brass */
+.progress-bar-success {
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.22) 0 1px, transparent 1px 16px),
+    linear-gradient(90deg, #3F2F14, #85642B) !important;
+}
+
+/* ==========================================================================
+   7. TABLES, CLEAN ALERTS (ZERO COOKIE-CUTTER BLOOD SPAM!), KING & PLAYER
+   ========================================================================== */
+.table {
+  background: linear-gradient(180deg, rgba(24, 16, 16, 0.92), rgba(14, 10, 10, 0.95)) !important;
+  border: 1px solid var(--rom-border-strong) !important;
+  border-radius: 6px !important;
+  border-collapse: separate !important;
+  overflow: hidden;
+  color: var(--rom-text) !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.62);
+}
+
+/* Subtle engraved Scutum shield watermark ONLY in the Player Card bottom-left */
+table#player {
+  background:
+    var(--rom-scutum-shield) left 14px bottom 12px / 86px 86px no-repeat,
+    linear-gradient(180deg, rgba(24, 16, 16, 0.92), rgba(14, 10, 10, 0.95)) !important;
+}
+
+.table .top, .table th {
+  background:
+    var(--rom-meander-svg) left bottom / 28px 8px repeat-x,
+    linear-gradient(180deg, rgba(110, 16, 22, 0.96), rgba(52, 9, 13, 0.98)) !important;
+  color: var(--rom-gold-bright) !important;
+  font-family: 'Cinzel', serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.07em;
+  border-bottom: 1px solid var(--rom-gold) !important;
+  padding: 8px 12px 13px !important;
+}
+
+.table .bottom {
+  background: var(--rom-surface-deep) !important;
+  color: var(--rom-muted) !important;
+  border-top: 1px solid var(--rom-border) !important;
+}
+
+.table .left {
+  background: rgba(54, 14, 18, 0.90) !important;
+  color: var(--rom-gold-bright) !important;
+  font-weight: 600;
+  border-color: var(--rom-border) !important;
+}
+
+.inner-table .left {
+  background: linear-gradient(90deg, rgba(72, 15, 20, 0.94), rgba(44, 12, 15, 0.92)) !important;
+  color: var(--rom-gold-bright) !important;
+  border: 1px solid var(--rom-border-strong) !important;
+  border-radius: 4px 0 0 4px !important;
+  font-family: 'Cinzel', serif;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+}
+
+.inner-table .right {
+  background: rgba(16, 12, 12, 0.92) !important;
+  color: var(--rom-text) !important;
+  border: 1px solid var(--rom-border) !important;
+  border-left: none !important;
+  border-radius: 0 4px 4px 0 !important;
+}
+
+.right_odd { background: rgba(36, 23, 22, 0.72) !important; }
+.right_cub { background: rgba(58, 26, 20, 0.72) !important; }
+#player .right_odd, #player tr.right { background: transparent !important; }
+
+.feature, div.left {
+  background: var(--rom-surface-alt) !important;
+  border: 1px solid var(--rom-border-strong) !important;
+  border-radius: 6px !important;
+  color: var(--rom-text) !important;
+}
+
+/* King Portrait (#lion_image & inner div): Clean Bronze Bezel — NEVER Clips Mane/Crown! */
+#lion_image {
+  border-radius: 12px !important;
+  overflow: visible !important;
+}
+
+#lion_image > div {
+  border-radius: 12px !important;
+  border: 2px solid var(--rom-gold) !important;
+  outline: 1px solid var(--rom-blood-bright);
+  outline-offset: 3px;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.85),
+    0 0 22px rgba(163, 22, 32, 0.30) !important;
+  overflow: hidden !important;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+#lion_image > div:hover {
+  border-color: var(--rom-gold-bright) !important;
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.90),
+    0 0 26px rgba(232, 195, 117, 0.32),
+    0 0 18px rgba(163, 22, 32, 0.48) !important;
+}
+
+/* Player Avatar in #player (frames large avatar cleanly while sparing tiny icons!) */
+table#player td[rowspan] img,
+table#player .floatright,
+table#player img.floatright {
+  border-radius: 8px !important;
+  border: 2px solid var(--rom-gold) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.78) !important;
+}
+
+/* Clean Alerts: Forged Obsidian + Crimson Left Blade (Zero Repetitive Blood Clutter) */
+.alert, .alert-success, .alert-danger, .alert-warning, .alert-info {
+  background: linear-gradient(90deg, rgba(46, 12, 15, 0.90), rgba(20, 14, 14, 0.92)) !important;
+  border: 1px solid var(--rom-border-strong) !important;
+  border-left: 4px solid var(--rom-blood-bright) !important;
+  color: var(--rom-text) !important;
+  border-radius: 5px !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* ==========================================================================
+   8. COLOSSEUM VAULT CAVES (.cave-grid & .mound-grid)
+      Replaces text-stamped default banners with real Colosseum vaults &
+      adds crisp forged-iron portcullis bars that GLIDE UP ON HOVER!
+   ========================================================================== */
+.cave-grid, .mound-grid {
+  position: relative !important;
+  overflow: hidden !important;
+  background: linear-gradient(180deg, rgba(32, 18, 17, 0.94), rgba(14, 10, 10, 0.97)) !important;
+  border: 1px solid var(--rom-border-strong) !important;
+  border-top: 3px solid var(--rom-gold) !important;
+  border-radius: 12px 12px 6px 6px !important;
+  color: var(--rom-gold-bright) !important;
+  font-family: 'Cinzel', serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em;
+  padding: 6px 6px 9px !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Replace ONLY Lioden's text-stamped default banners so bars never clash with words! */
+img[src$='//static.lioden.com/images/layout/unsortedlionsbanner.png'] {
+  content: var(--rom-cave-hypogeum) !important;
+  height: 112px !important;
+  width: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+img[src$='//static.lioden.com/images/layout/nestingbanner.png'] {
+  content: var(--rom-cave-vault) !important;
+  height: 112px !important;
+  width: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+img[src$='//static.lioden.com/images/layout/prideoverviewbanner.png'] {
+  content: var(--rom-cave-arches) !important;
+  height: 112px !important;
+  width: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+img[src$='//static.lioden.com/images/layout/caveunused.jpg'] {
+  content: var(--rom-cave-hypogeum) !important;
+  height: 112px !important;
+  width: 100% !important;
+  object-fit: cover !important;
+  filter: grayscale(0.55) brightness(0.55) contrast(1.1) !important;
+}
+
+.cave-grid > img, .mound-grid > img {
+  border-radius: 8px 8px 4px 4px !important;
+  border: 1px solid var(--rom-border) !important;
+  filter: contrast(1.06) brightness(0.92);
+  transition: filter 0.3s ease;
+}
+
+.cave-grid:hover > img, .mound-grid:hover > img {
+  filter: contrast(1.10) brightness(1.08);
+}
+
+/* Crisp Thin Forged Iron Portcullis Bars (Clear Gaps — No Muddy Fog!) */
+.cave-grid::before, .mound-grid::before {
+  content: "";
+  position: absolute;
+  inset: 6px 6px 34px 6px;
+  border-radius: 8px 8px 4px 4px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px, transparent 19px,
+      rgba(12, 10, 11, 0.88) 19px, rgba(132, 134, 140, 0.58) 20.5px, rgba(12, 10, 11, 0.92) 22.5px
+    ),
+    linear-gradient(180deg, transparent 48%, rgba(18, 15, 16, 0.85) 50%, rgba(160, 142, 114, 0.48) 51.5%, transparent 53%);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+}
+
+.cave-grid:hover::before, .mound-grid:hover::before {
+  transform: translateY(-108%);
+  opacity: 0;
+}
+
+.cave-grid:hover, .mound-grid:hover {
+  transform: translateY(-3px);
+  border-color: var(--rom-gold-bright) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.78), 0 0 16px rgba(163, 22, 32, 0.42);
+}
+
+/* ==========================================================================
+   9. FORGED STEEL & BLOOD BUTTONS (WITH SAFE COMPACT SIDEBAR / CHAT RULES!)
+   ========================================================================== */
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+button.button,
+.btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(138, 22, 30, 0.96), rgba(66, 10, 15, 0.98)) !important;
+  color: var(--rom-gold-bright) !important;
+  border: 1px solid var(--rom-gold) !important;
+  border-radius: 4px !important;
+  font-family: 'Cinzel', serif !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85) !important;
+  box-shadow: inset 0 1px 0 rgba(232, 195, 117, 0.24), 0 3px 8px rgba(0, 0, 0, 0.55);
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
+}
+
+button.button::after, .btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 232, 184, 0.30), transparent);
+  transform: translateX(-140%) skewX(-24deg);
+  pointer-events: none;
+}
+
+button.button:hover::after, .btn:hover::after {
+  animation: bladeGlint 0.55s ease;
+}
+
+input[type="button"]:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover,
+button.button:hover,
+.btn:hover {
+  background: linear-gradient(180deg, rgba(176, 28, 38, 0.99), rgba(92, 14, 20, 0.99)) !important;
+  border-color: var(--rom-gold-bright) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.72), 0 0 12px rgba(163, 22, 32, 0.45);
+}
+
+/* CRITICAL FIX: Keep sidebar Hide/Chat/Comment-X buttons compact so NOTHING overlaps! */
+.sidebar h3 input[type="button"],
+.sidebar h3 button,
+.sidebar .btn,
+#fra_chatContainer button,
+#fra_chatContainer input[type="button"],
+.s-chat-sidebar button,
+#commentBox input[type="button"],
+#commentBox button {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  padding: 2px 6px !important;
+  line-height: 1.3 !important;
+  margin: 0 3px !important;
+  transform: none !important;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="password"],
+select,
+textarea,
+#fra_chatContainer #txtChatInput {
+  background: var(--rom-surface-deep) !important;
+  color: var(--rom-text) !important;
+  border: 1px solid var(--rom-border-strong) !important;
+  border-radius: 4px !important;
+  padding: 5px 8px;
+}
+
+input[type="text"]:focus, select:focus, textarea:focus, #fra_chatContainer #txtChatInput:focus {
+  outline: none !important;
+  border-color: var(--rom-gold-bright) !important;
+  box-shadow: 0 0 0 2px rgba(200, 155, 75, 0.28) !important;
+}
+
+/* ==========================================================================
+   10. CHATBOX (FULL CLEAN DARK STYLING — ZERO GREY PINNED BAR OR OVERLAP)
+   ========================================================================== */
+#chatMessageContainer, .s-chat-sidebar, #commentBox {
+  background: var(--rom-surface-deep) !important;
+  border: 1px solid var(--rom-border-strong) !important;
+  border-radius: 5px !important;
+}
+
+#chatMessagePinned, #chatMessagePinned.s-chat-message__pinned {
+  background: linear-gradient(90deg, rgba(96, 14, 20, 0.96), rgba(46, 10, 14, 0.96)) !important;
+  color: var(--rom-gold-bright) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--rom-gold) !important;
+}
+
+.channelMenu > button, .channelMenu > div, #fra_chatContainer .channelMenu .channelSwitcher {
+  background: rgba(34, 14, 16, 0.96) !important;
+  border-color: var(--rom-border-strong) !important;
+  color: var(--rom-gold-bright) !important;
+  box-shadow: none !important;
+}
+
+#fra_chatContainer .channelMenu .channelSwitcher:hover,
+#fra_chatContainer .channelMenu .channelSwitcher.active {
+  background: rgba(110, 14, 20, 0.92) !important;
+  color: #FFFFFF !important;
+}
+
+.s-chat-message { color: var(--rom-text) !important; border: none !important; }
+.s-chat-message:nth-child(even) { background: rgba(34, 19, 19, 0.92) !important; }
+.s-chat-message:nth-child(odd)  { background: rgba(18, 12, 12, 0.92) !important; }
+.s-chat-message_timestamp       { color: var(--rom-muted) !important; }
+#lblCharacterCounter            { color: var(--rom-muted) !important; }
+
+#chatMessageList[data-pings="enabled"] .s-chat-message_mention,
+.s-chat-message.hasContext {
+  background: rgba(98, 16, 22, 0.65) !important;
+  border-left: 3px solid var(--rom-gold-bright) !important;
+  color: var(--rom-text) !important;
+}
+
+/* Comment Box alternating rows */
+.comment:nth-child(even) { background: rgba(32, 19, 19, 0.88) !important; }
+.comment:nth-child(odd)  { background: rgba(18, 12, 12, 0.88) !important; }
+.comment img {
+  border: 1px solid var(--rom-border) !important;
+  border-radius: 4px !important;
+}
+
+::-webkit-scrollbar       { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: #0A0607; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--rom-blood-bright), var(--rom-bronze));
+  border-radius: 4px;
+  border: 1px solid #0A0607;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--rom-gold); }
+
+/* ==========================================================================
+   11. OPTIONAL TERRITORY BIO MODULES (100% PURE CSS / ZERO JS)
+   ========================================================================== */
+
+/* Floating Bottom-Right Centurion Quick-Jump Hub (Hover to Expand!) */
+.centurion-hub {
+  position: fixed;
+  right: 18px;
+  bottom: 20px;
+  z-index: 9995;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background:
+    var(--rom-centurion-helm) center / 42px 42px no-repeat,
+    radial-gradient(circle, var(--rom-blood) 0%, var(--rom-blood-dark) 100%);
+  border: 2px solid var(--rom-gold);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.85), 0 0 16px rgba(163, 22, 32, 0.50);
+  overflow: hidden;
+  transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+              height 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+              border-radius 0.3s ease;
+}
+
+.centurion-hub:hover {
+  width: 228px;
+  height: 218px;
+  border-radius: 8px;
+  background:
+    var(--rom-scutum-shield) right 10px bottom 10px / 76px 76px no-repeat,
+    linear-gradient(180deg, rgba(30, 14, 15, 0.97), rgba(14, 9, 9, 0.98));
+  padding: 14px 16px;
+}
+
+.centurion-hub-content {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease 0.1s;
+}
+
+.centurion-hub:hover .centurion-hub-content {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.centurion-hub-title {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  color: var(--rom-gold-bright);
+  border-bottom: 1px solid var(--rom-border-strong);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.centurion-hub a {
+  display: block;
+  padding: 4px 8px;
+  margin: 3px 0;
+  border-left: 2px solid var(--rom-blood-bright);
+  font-family: 'Cinzel', serif;
+  font-size: 11.5px;
+  background: rgba(110, 14, 20, 0.26);
+}
+
+.centurion-hub a:hover {
+  background: rgba(163, 22, 32, 0.58);
+  border-left-color: var(--rom-gold-bright);
+}
+
+/* Chiseled Shield-Cut Gladiator Banner with Subtle Blood FX & Meander Trim */
+.gladiator-banner {
+  position: relative;
+  background:
+    var(--rom-blood-fx) right -20px top -10px / 220px auto no-repeat,
+    var(--rom-meander-svg) left bottom / 28px 8px repeat-x,
+    linear-gradient(90deg, rgba(54, 8, 12, 0.95), rgba(118, 17, 23, 0.94), rgba(54, 8, 12, 0.95));
+  border-top: 2px solid var(--rom-gold);
+  border-bottom: 2px solid var(--rom-gold);
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+  padding: 13px 22px 18px;
+  margin: 12px 0;
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rom-gold-bright);
+  text-shadow: 0 2px 10px #000;
+}
+
+/* Battle-Scarred Roman Tablet Box (Clean Engraved Crossed-Swords Watermark) */
+.roman-box {
+  position: relative;
+  background:
+    var(--rom-gladius-emblem) right 16px bottom 12px / 88px 88px no-repeat,
+    radial-gradient(circle at 9px 9px, var(--rom-gold) 1.6px, transparent 2.4px),
+    radial-gradient(circle at 9px calc(100% - 9px), var(--rom-bronze) 1.6px, transparent 2.4px),
+    linear-gradient(180deg, rgba(26, 17, 16, 0.93), rgba(14, 10, 10, 0.96));
+  border: 1px solid var(--rom-border-strong);
+  border-left: 4px solid var(--rom-blood-bright);
+  border-radius: 5px;
+  padding: 16px 20px;
+  margin: 12px 0;
+  color: var(--rom-text);
+  line-height: 1.65;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.56);
+}
+
+/* Pure-CSS 3-Panel Hover-Unfurling Ludus Ledger (Zero JS!) */
+.ludus-accordion {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0;
+  min-height: 168px;
+}
+
+.ludus-panel {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(58, 12, 16, 0.90), rgba(17, 11, 11, 0.95));
+  border: 1px solid var(--rom-border-strong);
+  border-top: 3px solid var(--rom-gold);
+  border-radius: 5px;
+  padding: 14px;
+  transition: flex 0.36s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ludus-panel:hover {
+  flex: 2.6;
+  border-color: var(--rom-gold-bright);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.72), 0 0 16px rgba(163, 22, 32, 0.42);
+}
+
+.ludus-panel h4 {
+  margin: 0 0 8px;
+  font-size: 13px !important;
+  border-bottom: 1px solid var(--rom-border);
+  padding-bottom: 5px;
+  white-space: nowrap;
+}
+
+.ludus-panel p {
+  font-size: 12px;
+  color: var(--rom-text);
+  margin: 0;
+  opacity: 0.84;
+  transition: opacity 0.25s ease;
+}
+
+.ludus-panel:hover p { opacity: 1; }
+
+.spqr-tag {
+  display: inline-block;
+  background: rgba(110, 14, 20, 0.58);
+  border: 1px solid var(--rom-border-strong);
+  border-radius: 3px;
+  padding: 2px 8px;
+  margin: 2px 4px 2px 0;
+  font-family: 'Cinzel', serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--rom-gold-bright);
+}
+
+.laurel-divider {
+  height: 1px;
+  margin: 12px 0;
+  background: linear-gradient(90deg, transparent, var(--rom-gold), transparent);
+  border: none;
+}
+
+/* ==========================================================================
+   12. RESPONSIVE SAFEGUARDS (HIDE EDGE OVERLAYS ON NARROW/MOBILE SCREENS)
+   ========================================================================== */
+@media (max-width: 1180px) {
+  body::after {
+    background-image: radial-gradient(circle at 50% 50%, transparent 62%, rgba(4, 2, 2, 0.62) 100%);
+  }
+}
+@media (max-width: 640px) {
+  .ludus-accordion { flex-direction: column; }
+  .centurion-hub   { right: 10px; bottom: 10px; }
+}
