@@ -1,0 +1,542 @@
+/* ==========================================================================
+   LIODEN CUSTOM THEME: IMPERIAL GLADIATOR / ROMAN ARENA
+   Drop-in full Lioden Den & Cave stylesheet
+   --------------------------------------------------------------------------
+   How to install on Lioden:
+     1. Host this .css file (Dropbox with ?dl=1 -> dl.dropboxusercontent.com,
+        or GitHub Pages / raw CDN) and paste into your Territory Description:
+        <link rel="stylesheet" type="text/css" href="YOUR_DIRECT_CSS_URL" />
+     2. Optional background image: replace the empty url() in --rom-bg-image
+        below with your hosted image URL (e.g., roman_colosseum_bg.png).
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  /* Core Surfaces (Volcanic Basalt & Dark Travertine Marble) */
+  --rom-bg-base: #100D0C;
+  --rom-bg-image: none; /* Optional: url('https://your-host.com/roman_colosseum_bg.png') */
+  --rom-surface: rgba(24, 19, 18, 0.90);
+  --rom-surface-alt: rgba(33, 26, 24, 0.88);
+  --rom-surface-deep: rgba(15, 11, 11, 0.94);
+
+  /* Roman Imperial Crimson & Forged Bronze/Gold */
+  --rom-crimson: #7B1E24;
+  --rom-crimson-dark: #4A1115;
+  --rom-crimson-bright: #A82830;
+  --rom-gold: #C79A4B;
+  --rom-gold-bright: #E6C174;
+  --rom-bronze: #8A6534;
+
+  /* Borders & Typography */
+  --rom-border: rgba(199, 154, 75, 0.28);
+  --rom-border-strong: rgba(212, 168, 88, 0.58);
+  --rom-text: #EDE4D4;
+  --rom-muted: #A99B8A;
+  --rom-shadow: 0 8px 28px rgba(0, 0, 0, 0.62);
+}
+
+/* ==========================================================================
+   1. PAGE BACKGROUND & BASE TYPOGRAPHY
+   ========================================================================== */
+body {
+  background-color: var(--rom-bg-base) !important;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(123, 30, 36, 0.26) 0%, rgba(16, 13, 12, 0.68) 55%, rgba(10, 8, 8, 0.96) 100%),
+    var(--rom-bg-image) !important;
+  background-attachment: fixed !important;
+  background-position: center top !important;
+  background-size: cover !important;
+  color: var(--rom-text) !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+h1, h2, h3, h4, .h1, .h2, .h3 {
+  font-family: 'Cinzel', Georgia, serif !important;
+  color: var(--rom-gold-bright) !important;
+  letter-spacing: 0.06em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+}
+
+h1 {
+  font-size: 30px !important;
+  font-weight: 700 !important;
+  text-align: center;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--rom-border-strong);
+}
+
+h2 { font-size: 20px !important; font-weight: 600 !important; }
+h3 { font-size: 16px !important; font-weight: 600 !important; }
+
+a:link, a:visited {
+  color: var(--rom-gold-bright) !important;
+  text-decoration: none !important;
+  transition: color 0.16s ease;
+}
+
+a:hover, a:focus {
+  color: #FFFFFF !important;
+  text-decoration: underline !important;
+}
+
+hr {
+  border-color: var(--rom-border) !important;
+}
+
+/* ==========================================================================
+   2. TOPBAR, NAVBAR & BREADCRUMB
+   ========================================================================== */
+.topbar {
+  background: linear-gradient(180deg, rgba(20, 14, 14, 0.96), rgba(32, 18, 19, 0.94)) !important;
+  color: var(--rom-muted) !important;
+  border: 1px solid var(--rom-border) !important;
+  border-top: none !important;
+  border-radius: 0 0 8px 8px;
+  font-size: 12px;
+}
+
+.topbar a:link, .topbar a:visited {
+  color: var(--rom-gold-bright) !important;
+}
+
+.navbar, .navbar-default {
+  background: linear-gradient(180deg, rgba(94, 21, 27, 0.94), rgba(52, 13, 17, 0.96)) !important;
+  border: 1px solid var(--rom-border-strong) !important;
+  border-bottom: 2px solid var(--rom-gold) !important;
+  border-radius: 8px 8px 0 0 !important;
+  box-shadow: var(--rom-shadow);
+}
+
+.navbar li a, .navbar-default .navbar-nav > li > a {
+  color: var(--rom-text) !important;
+  font-family: 'Cinzel', serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.navbar li a:hover, .navbar-default .navbar-nav > li > a:hover {
+  background: rgba(199, 154, 75, 0.16) !important;
+  color: var(--rom-gold-bright) !important;
+  text-decoration: none !important;
+}
+
+.navbar-brand img {
+  filter: sepia(0.35) saturate(1.15) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.navbar-brand img:hover {
+  filter: sepia(0.15) brightness(1.12) drop-shadow(0 2px 10px rgba(230, 193, 116, 0.45));
+}
+
+.breadcrumb {
+  background: var(--rom-surface-deep) !important;
+  border: 1px solid var(--rom-border) !important;
+  border-left: 3px solid var(--rom-crimson-bright) !important;
+  border-radius: 6px !important;
+  color: var(--rom-muted) !important;
+}
+
+.breadcrumb .active {
+  color: var(--rom-text) !important;
+}
+
+/* ==========================================================================
+   3. MAIN CONTAINER & SIDEBAR PANELS
+   ========================================================================== */
+.container.main {
+  background: rgba(16, 12, 12, 0.84) !important;
+  border: 1px solid var(--rom-border) !important;
+  border-top: none !important;
+  border-radius: 0 0 10px 10px;
+  box-shadow: var(--rom-shadow) !important;
+  backdrop-filter: blur(4px);
+}
+
+.col-md-9.col-xs-12, .col-md-9 {
+  background: transparent !important;
+  border: none !important;
+}
+
+.sidebar .panel, .col-md-3 .panel, .panel {
+  background: var(--rom-surface) !important;
+  border: 1px solid var(--rom-border) !important;
+  border-top: 2px solid var(--rom-gold) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.48) !important;
+  color: var(--rom-text) !important;
+}
+
+/* Progress Bars (Energy, Hunger, EXP, Impression) */
+.progress {
+  background: rgba(10, 8, 8, 0.90) !important;
+  border: 1px solid var(--rom-border) !important;
+  border-radius: 5px !important;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.75) !important;
+  height: 18px;
+}
+
+.progress div {
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  font-size: 11px !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9) !important;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, var(--rom-crimson-dark), var(--rom-crimson-bright)) !important;
+}
+
+.progress-bar-warning {
+  background: linear-gradient(90deg, #8F6422, var(--rom-gold-bright)) !important;
+}
+
+.progress-bar-danger {
+  background: linear-gradient(90deg, #5C1116, #B82933) !important;
+}
+
+.progress-bar-success {
+  background: linear-gradient(90deg, #57431F, #B58A3E) !important;
+}
+
+.progress-bar-info {
+  background: linear-gradient(90deg, #4E352B, #9A6B4A) !important;
+}
+
+/* ==========================================================================
+   4. DEN TABLES, LION STATS & DYNASTY/FEATURE BOXES
+   ========================================================================== */
+.table {
+  background: var(--rom-surface) !important;
+  border: 1px solid var(--rom-border-strong) !important;
+  border-radius: 8px !important;
+  border-collapse: separate !important;
+  overflow: hidden;
+  color: var(--rom-text) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+.table .top, .table th {
+  background: linear-gradient(180deg, rgba(106, 25, 31, 0.96), rgba(62, 15, 20, 0.98)) !important;
+  color: var(--rom-gold-bright) !important;
+  font-family: 'Cinzel', serif !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--rom-gold) !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+.table .bottom {
+  background: var(--rom-surface-deep) !important;
+  color: var(--rom-muted) !important;
+  border-top: 1px solid var(--rom-border) !important;
+}
+
+.table .left {
+  background: rgba(42, 22, 23, 0.88) !important;
+  color: var(--rom-gold-bright) !important;
+  font-weight: 600;
+  border-color: var(--rom-border) !important;
+}
+
+.table .right, .table td {
+  background: transparent;
+  color: var(--rom-text) !important;
+  border-color: var(--rom-border) !important;
+}
+
+.inner-table .left {
+  background: rgba(58, 22, 25, 0.92) !important;
+  color: var(--rom-gold-bright) !important;
+  border: 1px solid var(--rom-border) !important;
+  border-radius: 5px 0 0 5px !important;
+  font-family: 'Cinzel', serif;
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+}
+
+.inner-table .right {
+  background: rgba(20, 16, 16, 0.90) !important;
+  color: var(--rom-text) !important;
+  border: 1px solid var(--rom-border) !important;
+  border-left: none !important;
+  border-radius: 0 5px 5px 0 !important;
+}
+
+.right_odd {
+  background: rgba(38, 29, 27, 0.72) !important;
+}
+
+.right_cub {
+  background: rgba(54, 34, 24, 0.72) !important;
+}
+
+.feature, div.left {
+  background: var(--rom-surface-alt) !important;
+  border: 1px solid var(--rom-border-strong) !important;
+  border-radius: 8px !important;
+  color: var(--rom-text) !important;
+}
+
+.member-online {
+  background: var(--rom-gold-bright) !important;
+  box-shadow: 0 0 6px rgba(230, 193, 116, 0.75);
+}
+
+.member-offline {
+  background: #6B5C54 !important;
+}
+
+/* ==========================================================================
+   5. KING PORTRAIT, CAVES & BEETLE MOUNDS
+   ========================================================================== */
+#lion_image {
+  border-radius: 10px !important;
+  border: 2px solid var(--rom-border-strong) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(123, 30, 36, 0.55) !important;
+  overflow: hidden;
+}
+
+.cave-grid, .mound-grid {
+  background: linear-gradient(180deg, rgba(36, 24, 22, 0.92), rgba(20, 15, 14, 0.95)) !important;
+  border: 1px solid var(--rom-border-strong) !important;
+  border-top: 2px solid var(--rom-gold) !important;
+  border-radius: 8px !important;
+  color: var(--rom-gold-bright) !important;
+  font-family: 'Cinzel', serif !important;
+  letter-spacing: 0.04em;
+  padding: 6px !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cave-grid:hover, .mound-grid:hover {
+  transform: translateY(-2px);
+  border-color: var(--rom-gold-bright) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.68), 0 0 12px rgba(199, 154, 75, 0.22);
+}
+
+.cave-grid > img, .mound-grid > img {
+  border-radius: 5px !important;
+  border: 1px solid var(--rom-border) !important;
+}
+
+/* ==========================================================================
+   6. BUTTONS, FORM INPUTS & ALERTS (Matching & Upgrading Your Style)
+   ========================================================================== */
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+button.button,
+.btn {
+  background: linear-gradient(180deg, rgba(132, 33, 40, 0.96), rgba(76, 18, 23, 0.98)) !important;
+  color: var(--rom-gold-bright) !important;
+  border: 1px solid var(--rom-border-strong) !important;
+  border-radius: 6px !important;
+  font-family: 'Cinzel', serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65) !important;
+  box-shadow: inset 0 1px 0 rgba(230, 193, 116, 0.18), 0 2px 6px rgba(0, 0, 0, 0.45);
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
+}
+
+input[type="button"]:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover,
+button.button:hover,
+.btn:hover {
+  background: linear-gradient(180deg, rgba(168, 42, 50, 0.98), rgba(102, 24, 30, 0.98)) !important;
+  border-color: var(--rom-gold-bright) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="password"],
+select,
+textarea {
+  background: var(--rom-surface-deep) !important;
+  color: var(--rom-text) !important;
+  border: 1px solid var(--rom-border) !important;
+  border-radius: 5px !important;
+  padding: 5px 8px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+  outline: none !important;
+  border-color: var(--rom-gold-bright) !important;
+  box-shadow: 0 0 0 2px rgba(199, 154, 75, 0.22) !important;
+}
+
+.alert, .alert-success, .alert-danger, .alert-warning, .alert-info {
+  background: var(--rom-surface) !important;
+  border: 1px solid var(--rom-border-strong) !important;
+  border-left: 3px solid var(--rom-gold) !important;
+  color: var(--rom-text) !important;
+  border-radius: 7px !important;
+}
+
+.alert-danger {
+  border-left-color: var(--rom-crimson-bright) !important;
+  background: rgba(54, 16, 19, 0.90) !important;
+}
+
+/* ==========================================================================
+   7. CHATBOX & COMMENTS
+   ========================================================================== */
+#chatMessageContainer, .s-chat-sidebar, #commentBox {
+  background: var(--rom-surface-deep) !important;
+  border: 1px solid var(--rom-border-strong) !important;
+  border-radius: 7px !important;
+}
+
+.s-chat-message:nth-child(even) {
+  background: rgba(34, 24, 23, 0.88) !important;
+  color: var(--rom-text) !important;
+  border: none !important;
+}
+
+.s-chat-message:nth-child(odd) {
+  background: rgba(22, 16, 16, 0.88) !important;
+  color: var(--rom-text) !important;
+  border: none !important;
+}
+
+.s-chat-message_timestamp {
+  color: var(--rom-muted) !important;
+}
+
+.s-chat-message_claim {
+  background: rgba(123, 30, 36, 0.35) !important;
+  border-left: 2px solid var(--rom-gold) !important;
+}
+
+.channelSwitcher .active, button#label_currentChannel {
+  background: var(--rom-crimson) !important;
+  color: var(--rom-gold-bright) !important;
+  border: 1px solid var(--rom-gold) !important;
+}
+
+.comment {
+  background: var(--rom-surface) !important;
+  border: 1px solid var(--rom-border) !important;
+  border-radius: 6px !important;
+  color: var(--rom-text) !important;
+}
+
+/* ==========================================================================
+   8. SCROLLBAR & FOOTER
+   ========================================================================== */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: #100D0C; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--rom-crimson), var(--rom-bronze));
+  border-radius: 5px;
+  border: 1px solid #100D0C;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--rom-gold); }
+
+.footer, .footer a {
+  color: var(--rom-muted) !important;
+}
+
+/* ==========================================================================
+   9. CUSTOM DEN BIO COMPONENTS (Drop-in replacements for .celtic-box!)
+   ========================================================================== */
+
+/* Primary Roman Marble Tablet Box (direct drop-in for .celtic-box) */
+.roman-box {
+  background: linear-gradient(180deg, rgba(28, 21, 20, 0.92), rgba(18, 13, 13, 0.95));
+  border: 1px solid var(--rom-border);
+  border-left: 3px solid var(--rom-crimson-bright);
+  border-right: 1px solid var(--rom-border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 14px 0;
+  color: var(--rom-text);
+  line-height: 1.65;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.roman-box h3, .roman-box h4 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rom-border);
+  font-family: 'Cinzel', serif;
+  color: var(--rom-gold-bright);
+}
+
+/* Imperial Gladiator Banner Header */
+.gladiator-banner {
+  background: linear-gradient(90deg, rgba(74, 17, 21, 0.94), rgba(123, 30, 36, 0.92), rgba(74, 17, 21, 0.94));
+  border-top: 2px solid var(--rom-gold);
+  border-bottom: 2px solid var(--rom-gold);
+  border-radius: 6px;
+  padding: 12px 18px;
+  margin: 14px 0;
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rom-gold-bright);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55);
+}
+
+/* Two-Column Scrollable Bio Ledger */
+.arena-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin: 12px 0;
+}
+
+.arena-scroll {
+  background: var(--rom-surface);
+  border: 1px solid var(--rom-border);
+  border-top: 2px solid var(--rom-gold);
+  border-radius: 8px;
+  padding: 14px 16px;
+  max-height: 220px;
+  overflow-y: auto;
+  color: var(--rom-text);
+  line-height: 1.6;
+}
+
+/* Roman Legion Rank / Tag Chip */
+.spqr-tag {
+  display: inline-block;
+  background: rgba(123, 30, 36, 0.42);
+  border: 1px solid var(--rom-border-strong);
+  border-radius: 4px;
+  padding: 2px 9px;
+  margin: 2px 4px 2px 0;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--rom-gold-bright);
+}
+
+/* Carved Gold Rule Divider */
+.laurel-divider {
+  height: 1px;
+  margin: 16px 0;
+  background: linear-gradient(90deg, transparent, var(--rom-gold), transparent);
+  border: none;
+}
